@@ -1,19 +1,19 @@
 namespace AdventOfCodeXXXX;
 
 public static class Utils {
-    public readonly record struct Position(int X, int Y) {
+    public readonly record struct Position(int R, int C) {
         public static Position operator +(Position a, Position b) =>
-            new(a.X + b.X, a.Y + b.Y);
+            new(a.R + b.R, a.C + b.C);
     }
 
     public readonly struct Positions {
         public static readonly Position TopLeft = new(-1, -1);
-        public static readonly Position Top = new(0, -1);
-        public static readonly Position TopRight = new(1, -1);
-        public static readonly Position Left = new(-1, 0);
-        public static readonly Position Right = new(1, 0);
-        public static readonly Position BottomLeft = new(-1, 1);
-        public static readonly Position Bottom = new(0, 1);
+        public static readonly Position Top = new(-1, 0);
+        public static readonly Position TopRight = new(-1, 1);
+        public static readonly Position Left = new(0, -1);
+        public static readonly Position Right = new(0, 1);
+        public static readonly Position BottomLeft = new(1, -1);
+        public static readonly Position Bottom = new(1, 0);
         public static readonly Position BottomRight = new(1, 1);
 
         public static readonly Position[] SoroundingPositions = [
@@ -50,7 +50,7 @@ public static class Utils {
         }
 
         public bool IsInBounds(Position pos) {
-            return pos.X >= 0 && pos.X < Width && pos.Y >= 0 && pos.Y < Height;
+            return pos.R >= 0 && pos.R < Height && pos.C >= 0 && pos.C < Width;
         }
 
         public void Print() {
