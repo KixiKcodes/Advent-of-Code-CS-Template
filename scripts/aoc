@@ -18,15 +18,7 @@ new_day() {
     local input_number="$1"
     local day day_padded class_name project_namespace
 
-    if [[ ! "$input_number" =~ ^[0-9]{1,2}$ ]]; then
-        printf 'Day number must be an integer from 1 to 12.\n' >&2
-        return 2
-    fi
     day=$((10#$input_number))
-    if (( day < 1 || day > 12 )); then
-        printf 'Day number must be an integer from 1 to 12.\n' >&2
-        return 2
-    fi
 
     printf -v day_padded '%02d' "$day"
     class_name="Day${day_padded}"
